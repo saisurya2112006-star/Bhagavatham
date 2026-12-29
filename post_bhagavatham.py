@@ -8,7 +8,7 @@ from bs4 import BeautifulSoup
 STATE_FILE = "bhagavatham_state.json"
 # Base URL for verse-by-verse Srimad Bhagavatam (neutral/traditional English).
 # Update this if you switch to a specific hosted Sri Vaishnava commentary URL.
-BASE_URL = "https://vedapath.app/en/bhagavatam"
+BASE_URL = "https://vedabase.io/en/library/sb"
 WEBHOOK_URL = os.environ.get("BHAGAVATHAM_WEBHOOK_URL")
 
 HEADERS = {
@@ -200,9 +200,8 @@ def parse_sloka_html(html):
         "bhashya": "\n\n".join(sections["bhashya"]).strip(),
     }
 
-
 def fetch_bhagavatham_sloka(sk, ch, v):
-    url = f"{BASE_URL}/{sk}/{ch}/{v}"
+    url = f"{BASE_URL}/{sk}/{ch}/{v}/"
     html = fetch_page(url)
     if not html:
         return None, url
@@ -210,6 +209,8 @@ def fetch_bhagavatham_sloka(sk, ch, v):
     if not parsed or not (parsed["sanskrit"] or parsed["meaning"]):
         return None, url
     return parsed, url
+
+
 
 
 def send_embed(embed):
