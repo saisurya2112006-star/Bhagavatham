@@ -145,11 +145,14 @@ def parse_sloka_html(html):
     }
 
     stage = "sanskrit"
-          if (
+    for line in content:
+        low = line.lower()
+        if (
             any(skip in low for skip in ("all rights reserved", "copyright ©", "previous verse", "next verse"))
             or re.match(r"^chapter\s+\w+\s+text\s+\d+", low)
         ):
             continue
+
 
 
         if is_label_line(line, WORD_LABELS):
