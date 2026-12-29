@@ -21,7 +21,6 @@ HEADERS = {
     "Accept-Language": "en-US,en;q=0.9",
 }
 
-}
 SKANDHA_INFO = {
     1: ("Prathama Skandha (Creation)", 0x1E3A8A),       # Deep Blue
     2: ("Dvitīya Skandha (Cosmic Manifestation)", 0x2563EB),
