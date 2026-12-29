@@ -12,9 +12,16 @@ BASE_URL = "https://vedapath.app/en/bhagavatam"
 WEBHOOK_URL = os.environ.get("BHAGAVATHAM_WEBHOOK_URL")
 
 HEADERS = {
-    "User-Agent": "Mozilla/5.0 (compatible; SriVaishnavaBhagavathamBot/1.0)"
+    "User-Agent": (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+        "AppleWebKit/537.36 (KHTML, like Gecko) "
+        "Chrome/131.0.0.0 Safari/537.36"
+    ),
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+    "Accept-Language": "en-US,en;q=0.9",
 }
 
+}
 SKANDHA_INFO = {
     1: ("Prathama Skandha (Creation)", 0x1E3A8A),       # Deep Blue
     2: ("Dvitīya Skandha (Cosmic Manifestation)", 0x2563EB),
