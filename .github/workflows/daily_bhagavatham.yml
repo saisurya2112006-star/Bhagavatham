@@ -1,19 +1,15 @@
-name: Daily Bhagavatham Sloka
+name: Daily Srimad Bhagavatham
 
 on:
   schedule:
-    - cron: "35 0 * * *"  # 6:05 AM IST (5 mins after Ramayana)
+    - cron: "30 0 * * *"  # 6:00 AM IST daily
   workflow_dispatch:
-
-concurrency:
-  group: bhagavatham-daily
-  cancel-in-progress: false
 
 permissions:
   contents: write
 
 jobs:
-  post-bhagavatham:
+  post:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -22,12 +18,9 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Install dependencies
-        run: pip install requests beautifulsoup4
-
-      - name: Post daily Bhagavatham sloka
+      - name: Post daily verse
         env:
-          BHAGAVATHAM_WEBHOOK_URL: ${{ secrets.BHAGAVATHAM_WEBHOOK_URL }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
         run: python post_bhagavatham.py
 
       - name: Commit updated state
@@ -35,5 +28,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add bhagavatham_state.json
-          git diff --cached --quiet || git commit -m "Update Bhagavatham sloka state"
+          git diff --cached --quiet || git commit -m "chore: advance bhagavatham state"
           git push
